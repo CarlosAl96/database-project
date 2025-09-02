@@ -17,20 +17,8 @@ CREATE TABLE IF NOT EXISTS unidad_curricular (
      codigo TEXT NOT NULL,
      nombre TEXT NOT NULL,
      uc INTEGER NOT NULL,
-     id_nucleo BIGINT NOT NULL
-);
-
--- Tabla de departamento
-CREATE TABLE IF NOT EXISTS departamento (
-     id SERIAL PRIMARY KEY,
-     nombre TEXT NOT NULL
-);
-
--- Tabla de nucleo
-CREATE TABLE IF NOT EXISTS nucleo (
-     id SERIAL PRIMARY KEY,
-     nombre TEXT NOT NULL,
-     id_departamento BIGINT NOT NULL
+     nucleo TEXT NOT NULL,
+     departamento TEXT NOT NULL,
 );
 
 -- Tabla de modalidad
@@ -115,7 +103,6 @@ CREATE TABLE IF NOT EXISTS bitacora (
      fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-
 ALTER TABLE
      seccion
 ADD
@@ -128,13 +115,3 @@ ADD
      CONSTRAINT seccion_id_docente_fk FOREIGN KEY (id_docente) REFERENCES docente (id),
 ADD
      CONSTRAINT seccion_fecha_carga_fk FOREIGN KEY (fecha_carga) REFERENCES tiempo (fecha);
-
-ALTER TABLE
-     unidad_curricular
-ADD
-     CONSTRAINT unidad_curricular_id_nucleo_fk FOREIGN KEY (id_nucleo) REFERENCES nucleo (id);
-
-ALTER TABLE
-     nucleo
-ADD
-     CONSTRAINT nucleo_id_departamento_fk FOREIGN KEY (id_departamento) REFERENCES departamento (id);

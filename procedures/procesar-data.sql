@@ -5,10 +5,6 @@ v_id_modalidad BIGINT;
 
 v_id_unidad_curricular BIGINT;
 
-v_id_departamento BIGINT;
-
-v_id_nucleo BIGINT;
-
 v_id_docente BIGINT;
 
 -- Variables para cada fila de temp_data
@@ -19,26 +15,18 @@ FOR rec IN
 SELECT
      *
 FROM
-     data_temporal LOOP 
-
--- Obtener o insertar en la tabla lapso y obtener el ID
-v_id_lapso := guardar_lapso(rec.lapso_academico);
+     data_temporal LOOP -- Obtener o insertar en la tabla lapso y obtener el ID
+     v_id_lapso := guardar_lapso(rec.lapso_academico);
 
 -- Obtener o insertar en la tabla modalidad y obtener el ID
 v_id_modalidad := guardar_modalidad(rec.nombre_modalidad);
 
--- Obtener o insertar en la tabla departamento y obtener el ID
-v_id_departamento := guardar_departamento(rec.nombre_departamento);
-
--- Obtener o insertar en la tabla nucleo y obtener el ID
-v_id_nucleo := guardar_nucleo(rec.nombre_nucleo, v_id_departamento);
-
--- Obtener o insertar en la tabla unidad_curricular y obtener el ID
 v_id_unidad_curricular := guardar_unidad_curricular(
      rec.codigo_unidad_curricular,
      rec.nombre_unidad_curricular,
      rec.uc,
-     v_id_nucleo
+     rec.nombre_nucleo,
+     rec.nombre_departamento
 );
 
 -- Obtener o insertar en la tabla docente y obtener el ID

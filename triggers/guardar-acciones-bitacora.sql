@@ -18,16 +18,6 @@ CREATE TRIGGER guardar_acciones_bitacora_docente
 AFTER INSERT OR UPDATE OR DELETE ON docente
 FOR EACH ROW EXECUTE FUNCTION guardar_bitacora();
 
--- Crear el trigger para la tabla 'departamento'
-CREATE TRIGGER guardar_acciones_bitacora_departamento
-AFTER INSERT OR UPDATE OR DELETE ON departamento
-FOR EACH ROW EXECUTE FUNCTION guardar_bitacora();
-
--- Crear el trigger para la tabla 'nucleo'
-CREATE TRIGGER guardar_acciones_bitacora_nucleo
-AFTER INSERT OR UPDATE OR DELETE ON nucleo
-FOR EACH ROW EXECUTE FUNCTION guardar_bitacora();
-
 -- Crear el trigger para la tabla 'modalidad'
 CREATE TRIGGER guardar_acciones_bitacora_modalidad
 AFTER INSERT OR UPDATE OR DELETE ON modalidad

@@ -1,10 +1,11 @@
 CREATE
 OR REPLACE FUNCTION guardar_unidad_curricular(
-     _codigo VARCHAR(50),
+     _codigo TEXT,
      _nombre TEXT,
      _uc INTEGER,
-     _id_nucleo BIGINT
-) RETURNS BIGINT AS $$ DECLARE id_unidad BIGINT;
+     _nucleo TEXT,
+     _departamento TEXT
+) RETURNS BIGINT AS $ $ DECLARE id_unidad BIGINT;
 
 BEGIN -- Verificar si la unidad curricular ya existe
 SELECT
@@ -13,14 +14,15 @@ FROM
      unidad_curricular
 WHERE
      codigo = _codigo
-     AND id_nucleo = _id_nucleo;
+     AND nucleo = _nucleo
+     AND departamento = _departamento;
 
 -- Si no existe, insertarlo
 IF NOT FOUND THEN
 INSERT INTO
-     unidad_curricular (codigo, nombre, uc, id_nucleo)
+     unidad_curricular (codigo, nombre, uc, nucleo, departamento)
 VALUES
-     (_codigo, _nombre, _uc, _id_nucleo) RETURNING id INTO id_unidad;
+     (_codigo, _nombre, _uc, _nucleo, _departamento) RETURNING id INTO id_unidad;
 
 END IF;
 
