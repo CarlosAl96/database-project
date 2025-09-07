@@ -59,4 +59,4 @@ CALL procesar_temp_data();
     parcial4_cargado
 )
 FROM
-    '/tmp/data-rand.csv' DELIMITER ';' CSV;
+    '/tmp/data.csv' DELIMITER ';' CSV;
