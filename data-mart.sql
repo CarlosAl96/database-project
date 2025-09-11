@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS unidad_curricular (
      nombre TEXT NOT NULL,
      uc INTEGER NOT NULL,
      nucleo TEXT NOT NULL,
-     departamento TEXT NOT NULL,
+     departamento TEXT NOT NULL
 );
 
 -- Tabla de modalidad
@@ -114,4 +114,5 @@ ADD
 ADD
      CONSTRAINT seccion_id_docente_fk FOREIGN KEY (id_docente) REFERENCES docente (id),
 ADD
+
      CONSTRAINT seccion_fecha_carga_fk FOREIGN KEY (fecha_carga) REFERENCES tiempo (fecha);
